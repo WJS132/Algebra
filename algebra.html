@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algebra Liniowa – Najważniejsze Wzory</title>
+  <!-- Ładowanie Tailwind CSS dla czystego i responsywnego stylowania -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Czcionka Inter dla maksymalnej czytelności -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Konfiguracja i ładowanie MathJax do estetycznego renderowania wzorów matematycznych -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body class="bg-black text-zinc-100 min-h-screen flex items-center justify-center p-4 sm:p-6 antialiased selection:bg-emerald-500/30 selection:text-emerald-200" style="font-family: 'Inter', sans-serif;">
+
+  <!-- Główny wyśrodkowany kontener div -->
+  <main class="w-full max-w-2xl bg-zinc-950 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-zinc-900/50 space-y-7">
+    
+    <!-- Nagłówek karty -->
+    <header class="border-b border-zinc-800/80 pb-4 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Algebra Liniowa – Niezbędnik</h1>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1">Liczby zespolone, trygonometria oraz wzory Cramera</p>
+    </header>
+
+    <!-- Sekcja 1: Potęgowanie i pierwiastkowanie liczb zespolonych -->
+    <section class="space-y-4">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        1. Liczby zespolone — potęgowanie i pierwiastkowanie
+      </h2>
+      
+      <div class="grid grid-cols-1 gap-3">
+        <!-- Wzór de Moivre'a -->
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-xl p-4">
+          <div class="text-xs text-zinc-400 mb-1.5 font-medium">Potęgowanie (wzór de Moivre'a):</div>
+          <div class="text-base sm:text-lg text-white overflow-x-auto py-1 text-center">
+            $$z^n = |z|^n \bigl(\cos(n\varphi) + j\sin(n\varphi)\bigr)$$
+          </div>
+        </div>
+
+        <!-- Wzór na pierwiastkowanie -->
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-xs text-zinc-400 mb-1.5 font-medium">
+            <span>Pierwiastkowanie stopnia $n$:</span>
+            <span class="text-zinc-500">$k = 0, 1, \dots, n - 1$</span>
+          </div>
+          <div class="text-base sm:text-lg text-white overflow-x-auto py-1 text-center">
+            $$z_k = \sqrt[n]{|z|} \left( \cos\frac{\varphi + 2k\pi}{n} + j\sin\frac{\varphi + 2k\pi}{n} \right)$$
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja 2: Tabelka wartości sin i cos od 0° do 90° -->
+    <section class="space-y-3">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        2. Wartości funkcji trygonometrycznych ($0^\circ – 90^\circ$)
+      </h2>
+
+      <div class="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/50">
+        <table class="w-full text-center border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="border-b border-zinc-800 bg-zinc-900/90 text-zinc-300">
+              <th class="py-2.5 px-3 text-left font-semibold text-xs uppercase tracking-wider text-zinc-400 border-r border-zinc-800">Kąt ($\alpha$)</th>
+              <th class="py-2.5 px-3 font-semibold text-white">$0^\circ$</th>
+              <th class="py-2.5 px-3 font-semibold text-white">$30^\circ$</th>
+              <th class="py-2.5 px-3 font-semibold text-white">$45^\circ$</th>
+              <th class="py-2.5 px-3 font-semibold text-white">$60^\circ$</th>
+              <th class="py-2.5 px-3 font-semibold text-white">$90^\circ$</th>
+            </tr>
+            <tr class="border-b border-zinc-800 bg-zinc-950/60 text-zinc-400 text-xs sm:text-sm">
+              <th class="py-2 px-3 text-left font-medium border-r border-zinc-800">Radiany</th>
+              <td class="py-2 px-3">$0$</td>
+              <td class="py-2 px-3">$\frac{\pi}{6}$</td>
+              <td class="py-2 px-3">$\frac{\pi}{4}$</td>
+              <td class="py-2 px-3">$\frac{\pi}{3}$</td>
+              <td class="py-2 px-3">$\frac{\pi}{2}$</td>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-800/80 text-zinc-100">
+            <tr class="hover:bg-zinc-900/40 transition-colors">
+              <th class="py-3 px-3 text-left font-semibold text-emerald-400 border-r border-zinc-800">$\sin\alpha$</th>
+              <td class="py-3 px-3">$0$</td>
+              <td class="py-3 px-3">$\frac{1}{2}$</td>
+              <td class="py-3 px-3">$\frac{\sqrt{2}}{2}$</td>
+              <td class="py-3 px-3">$\frac{\sqrt{3}}{2}$</td>
+              <td class="py-3 px-3">$1$</td>
+            </tr>
+            <tr class="hover:bg-zinc-900/40 transition-colors">
+              <th class="py-3 px-3 text-left font-semibold text-sky-400 border-r border-zinc-800">$\cos\alpha$</th>
+              <td class="py-3 px-3">$1$</td>
+              <td class="py-3 px-3">$\frac{\sqrt{3}}{2}$</td>
+              <td class="py-3 px-3">$\frac{\sqrt{2}}{2}$</td>
+              <td class="py-3 px-3">$\frac{1}{2}$</td>
+              <td class="py-3 px-3">$0$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sekcja 3: Wzory Cramera -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          3. Wzory Cramera (układy równań)
+        </h2>
+        <span class="text-xs text-zinc-400 bg-zinc-900 border border-zinc-800 rounded-md px-2 py-0.5">
+          warunek: $W \neq 0$
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-xl p-3.5 text-center">
+          <div class="text-base sm:text-xl text-white font-medium">
+            $$x = \frac{W_x}{W}$$
+          </div>
+        </div>
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-xl p-3.5 text-center">
+          <div class="text-base sm:text-xl text-white font-medium">
+            $$y = \frac{W_y}{W}$$
+          </div>
+        </div>
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-xl p-3.5 text-center">
+          <div class="text-base sm:text-xl text-white font-medium">
+            $$z = \frac{W_z}{W}$$
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
